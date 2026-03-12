@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索与沉淀 | 黏土风博客</title>
+    <style>
+        /* 黏土风核心变量 */
+        :root {
+            --bg-color: #e0e5ec;
+            --clay-main: #e0e5ec;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --accent-color: #7f9cf5;
+            --accent-hover: #667eea;
+
+            /* 黏土风灵魂阴影：亮色外发光 + 暗色外投影 + 亮色内反光 + 暗色内凹陷 */
+            --clay-shadow:
+                9px 9px 16px rgba(163, 177, 198, 0.6),
+                -9px -9px 16px rgba(255, 255, 255, 0.5),
+                inset 3px 3px 7px rgba(255, 255, 255, 0.8),
+                inset -3px -3px 7px rgba(163, 177, 198, 0.2);
+
+            --clay-shadow-hover:
+                12px 12px 20px rgba(163, 177, 198, 0.7),
+                -12px -12px 20px rgba(255, 255, 255, 0.6),
+                inset 4px 4px 8px rgba(255, 255, 255, 0.9),
+                inset -4px -4px 8px rgba(163, 177, 198, 0.3);
+
+            --clay-btn-active:
+                inset 6px 6px 10px rgba(163, 177, 198, 0.7),
+                inset -6px -6px 10px rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* 顶部导航 */
+        nav {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--clay-main);
+            border-radius: 30px;
+            box-shadow: var(--clay-shadow);
+            margin-bottom: 4rem;
+            animation: floatDown 0.8s ease-out;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-left: 1.5rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            box-shadow: var(--clay-shadow);
+            color: var(--accent-hover);
+        }
+
+        /* 头部欢迎区 */
+        header {
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 4rem;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(163, 177, 198, 0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* 博客卡片网格 */
+        main {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        /* 黏土卡片 */
+        .clay-card {
+            background: var(--clay-main);
+            border-radius: 40px;
+            padding: 2.5rem;
+            box-shadow: var(--clay-shadow);
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            animation: popUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        /* 让卡片错落有致地出现 */
+        .clay-card:nth-child(1) { animation-delay: 0.4s; }
+        .clay-card:nth-child(2) { animation-delay: 0.6s; }
+        .clay-card:nth-child(3) { animation-delay: 0.8s; }
+
+        .clay-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--clay-shadow-hover);
+        }
+
+        .tag {
+            align-self: flex-start;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            box-shadow: var(--clay-shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .clay-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .clay-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        /* 黏土按钮 */
+        .clay-btn {
+            align-self: flex-start;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            border: none;
+            background: var(--clay-main);
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: var(--clay-shadow);
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .clay-btn:hover {
+            color: var(--accent-hover);
+        }
+
+        .clay-btn:active {
+            box-shadow: var(--clay-btn-active);
+            transform: scale(0.98);
+        }
+
+        /* 动画定义 */
+        @keyframes floatDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes popUp {
+            from { transform: translateY(40px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Oasis</div>
+        <div class="nav-links">
+            <a href="#">手记</a>
+            <a href="#">实验室</a>
+            <a href="#">关于</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>打破常规，塑造数据</h1>
+        <p>从材料蠕变预测到数字商品市场的数据洞察，记录每一个有趣的工程实践。</p>
+    </header>
+
+    <main>
+        <article class="clay-card">
+            <div class="tag">AI 研究</div>
+            <h2>LNN 在材料蠕变寿命预测中的探索</h2>
+            <p>传统静态参数模型在预测高温叶片寿命时常常遇到瓶颈。本文探讨了液态神经网络（LNN）的自适应动态特性，以及如何将其应用于提升时间序列预测的精确度。</p>
+            <a href="#" class="clay-btn">捏一捏阅读</a>
+        </article>
+
+        <article class="clay-card">
+            <div class="tag">效率工具</div>
+            <h2>构建专属 Ruby Gem 数据处理包</h2>
+            <p>整理科研和爬虫数据时，重复劳动极度消耗热情。这篇记录了我如何将常用的数据清洗脚本模块化，封装成一个标准的 Ruby Gem，实现跨项目秒级调用。</p>
+            <a href="#" class="clay-btn">捏一捏阅读</a>
+        </article>
+
+        <article class="clay-card">
+            <div class="tag">市场洞察</div>
+            <h2>二手平台特定数字商品的数据追踪</h2>
+            <p>利用自主开发的轻量级 Web 工具，自动化分析闲鱼等平台上的数字订阅服务（如热门 AI 账号）的定价波动、库存数量与真实市场需求趋势。</p>
+            <a href="#" class="clay-btn">捏一捏阅读</a>
+        </article>
+    </main>
+
+</body>
+</html>
